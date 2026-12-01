@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import type { CompanyData, FooterData, LinkItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { fill } from "@/components/ui/text";
@@ -11,6 +12,8 @@ async function currentYear() {
 
 const heading = "font-heading text-lg font-bold sm:text-[1.5rem] leading-tight text-[var(--color-white)] lg:text-[1.915rem] lg:leading-none";
 const underline = "mt-2 block h-1 w-14 sm:mt-3 sm:h-[0.3125rem] sm:w-[5rem] bg-[var(--color-footer-accent)] lg:mt-[1.275rem] lg:h-[0.375rem]";
+// left padding of the two link columns
+const columnClass = ["lg:pl-[3.875rem] lg:pt-[7.875rem]", "lg:pl-[3.625rem] lg:pt-[7.875rem]"];
 const divider = "hidden w-[0.125rem] bg-[var(--color-divider-footer)] lg:mt-[8.1875rem] lg:block lg:h-[17.5rem]";
 
 const LinkList = ({ title, links }: { title: string; links: LinkItem[] }) => (
@@ -33,8 +36,9 @@ const LinkList = ({ title, links }: { title: string; links: LinkItem[] }) => (
   </nav>
 );
 
-// Logo, text and social links; quick links; useful links; contact details; then the copyright line.
-export const Footer = async ({ data, company }: { data?: FooterData; company: CompanyData }) => {
+// Logo, text and social links; two columns of the header menu's links (`links`, split by templates.json → Footer.linkGroups);
+// contact details; then the copyright line.
+export const Footer = async ({ data, company, links = [] }: { data?: FooterData; company: CompanyData; links?: LinkItem[] }) => {
   if (!data) return null;
   // the footer lists some of the company contact details (the same ones as the contact section), in its own order
   const contactItems = data.contactIds.flatMap((id) => company.contactItems.filter((item) => item.id === id));
@@ -51,7 +55,7 @@ export const Footer = async ({ data, company }: { data?: FooterData; company: Co
             <p className="font-display text-3xl lg:ml-[0.3125rem] lg:text-[3rem]">{company.name}</p>
           )}
           <p className="mt-4 max-w-sm text-base leading-relaxed text-[var(--color-text-footer)] lg:mt-[1.5375rem] lg:max-w-[25rem] lg:text-[1.4696rem] lg:leading-[2.125rem]">{data.description}</p>
-          <ul aria-label={data.socialTitle} className="mt-6 flex gap-3 lg:mt-[1.4625rem] lg:gap-[1.1875rem]">
+          <ul aria-label={data.socialLabel} className="mt-6 flex gap-3 lg:mt-[1.4625rem] lg:gap-[1.1875rem]">
             {data.socialLinks.map((social) => (
               <li key={social.id}>
                 <a
@@ -68,15 +72,14 @@ export const Footer = async ({ data, company }: { data?: FooterData; company: Co
           </ul>
         </div>
 
-        <span aria-hidden="true" className={divider} />
-        <div className="lg:pl-[3.875rem] lg:pt-[7.875rem]">
-          <LinkList title={data.quickLinksTitle} links={data.quickLinks} />
-        </div>
-
-        <span aria-hidden="true" className={divider} />
-        <div className="lg:pl-[3.625rem] lg:pt-[7.875rem]">
-          <LinkList title={data.usefulLinksTitle} links={data.usefulLinks} />
-        </div>
+        {data.linkGroups.map((group, index) => (
+          <Fragment key={group.id}>
+            <span aria-hidden="true" className={divider} />
+            <div className={columnClass[index]}>
+              <LinkList title={group.title} links={group.linkIds.flatMap((id) => links.filter((link) => link.id === id))} />
+            </div>
+          </Fragment>
+        ))}
 
         <span aria-hidden="true" className={divider} />
         {/* contact details */}

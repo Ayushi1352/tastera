@@ -27,49 +27,88 @@
           "id": "visit-us",
           "icon": "LuMapPin",
           "title": "Visit Us",
-          "lines": ["123 Main Street,", "New York, NY 10001, USA"],
+          "lines": [
+            "123 Main Street,",
+            "New York, NY 10001, USA"
+          ],
           "url": "https://www.google.com/maps/search/?api=1&query=123+Main+Street+New+York+NY+10001+USA"
         },
         {
           "id": "call-us",
           "icon": "LuPhoneCall",
           "title": "Call Us",
-          "lines": ["+1 0000000000"],
+          "lines": [
+            "+1 0000000000"
+          ],
           "url": "tel:+10000000000"
         },
         {
           "id": "email-us",
           "icon": "LuMail",
           "title": "Email Us",
-          "lines": ["info@xyz.com"],
+          "lines": [
+            "info@xyz.com"
+          ],
           "url": "mailto:info@xyz.com"
         }
       ]
     },
     "Footer": {
       "description": "A perfect blend of great food, warm hospitality, and a memorable dining experience.",
-      "quickLinksTitle": "Quick Links",
-      "quickLinks": [
-        { "id": "home", "label": "Home", "url": "#home" },
-        { "id": "about", "label": "About Us", "url": "#about" },
-        { "id": "services", "label": "Services", "url": "#menus" },
-        { "id": "gallery", "label": "Gallery", "url": "#gallery" }
-      ],
-      "usefulLinksTitle": "Useful Links",
-      "usefulLinks": [
-        { "id": "why-us", "label": "Why Choose Us", "url": "#why-us" },
-        { "id": "testimonials", "label": "Testimonials", "url": "#testimonials" },
-        { "id": "faq", "label": "FAQs", "url": "#faq" },
-        { "id": "contact", "label": "Contact Us", "url": "#contact" }
+      "linkGroups": [
+        {
+          "id": "quick-links",
+          "title": "Quick Links",
+          "linkIds": [
+            "home",
+            "about",
+            "menus",
+            "gallery"
+          ]
+        },
+        {
+          "id": "useful-links",
+          "title": "Useful Links",
+          "linkIds": [
+            "why-us",
+            "testimonials",
+            "faq",
+            "contact"
+          ]
+        }
       ],
       "contactTitle": "Get in Touch",
-      "contactIds": ["visit-us", "call-us", "email-us"],
-      "socialTitle": "Follow Us",
+      "contactIds": [
+        "visit-us",
+        "call-us",
+        "email-us"
+      ],
+      "socialLabel": "Follow Us",
       "socialLinks": [
-        { "id": "facebook", "icon": "FaFacebookF", "label": "Facebook", "url": "https://www.facebook.com/" },
-        { "id": "instagram", "icon": "FaInstagram", "label": "Instagram", "url": "https://www.instagram.com/" },
-        { "id": "youtube", "icon": "FaYoutube", "label": "YouTube", "url": "https://www.youtube.com/" },
-        { "id": "linkedin", "icon": "FaLinkedinIn", "label": "LinkedIn", "url": "https://www.linkedin.com/" }
+        {
+          "id": "facebook",
+          "icon": "FaFacebookF",
+          "label": "Facebook",
+          "url": "https://www.facebook.com/"
+        },
+        {
+          "id": "instagram",
+          "icon": "FaInstagram",
+          "label": "Instagram",
+          "url": "https://www.instagram.com/"
+        },
+        {
+          "id": "youtube",
+          "icon": "FaYoutube",
+          "label": "YouTube",
+          "url": "https://www.youtube.com/"
+        },
+        {
+          "id": "linkedin",
+          "icon": "FaLinkedinIn",
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/"
+        }
       ],
       "copyrightText": "© {year} TASTERA Restaurant & Dining. All Rights Reserved. Powered by Lestow."
     }
@@ -83,14 +122,46 @@
               "logoUrl": "/",
               "homeLabel": "Tastera — back to top",
               "navLinks": [
-                { "id": "home", "label": "Home", "url": "#home" },
-                { "id": "about", "label": "About us", "url": "#about" },
-                { "id": "menus", "label": "Our Menus", "url": "#menus" },
-                { "id": "why-us", "label": "Why Choose Us", "url": "#why-us" },
-                { "id": "gallery", "label": "Gallery", "url": "#gallery" },
-                { "id": "testimonials", "label": "Testimonials", "url": "#testimonials" },
-                { "id": "faq", "label": "Faq", "url": "#faq" },
-                { "id": "contact", "label": "Contact US", "url": "#contact" }
+                {
+                  "id": "home",
+                  "label": "Home",
+                  "url": "#home"
+                },
+                {
+                  "id": "about",
+                  "label": "About us",
+                  "url": "#about"
+                },
+                {
+                  "id": "menus",
+                  "label": "Our Menus",
+                  "url": "#menus"
+                },
+                {
+                  "id": "why-us",
+                  "label": "Why Choose Us",
+                  "url": "#why-us"
+                },
+                {
+                  "id": "gallery",
+                  "label": "Gallery",
+                  "url": "#gallery"
+                },
+                {
+                  "id": "testimonials",
+                  "label": "Testimonials",
+                  "url": "#testimonials"
+                },
+                {
+                  "id": "faq",
+                  "label": "Faq",
+                  "url": "#faq"
+                },
+                {
+                  "id": "contact",
+                  "label": "Contact US",
+                  "url": "#contact"
+                }
               ],
               "buttonText": "Book a Table",
               "buttonIcon": "LuUtensils",
@@ -233,12 +304,36 @@
               "titleAccent": "Restaurant",
               "description": "Explore our food, ambience, and dining experience through our gallery.",
               "items": [
-                { "id": "grilled-salmon", "title": "Grilled Salmon", "image": "/images/gallery-salmon.webp" },
-                { "id": "dining-hall", "title": "Our Dining Hall", "image": "/images/gallery-interior.webp" },
-                { "id": "penne-arrabbiata", "title": "Penne Arrabbiata", "image": "/images/gallery-pasta.webp" },
-                { "id": "lava-cake", "title": "Chocolate Lava Cake", "image": "/images/gallery-dessert.webp" },
-                { "id": "orange-cooler", "title": "Orange Cooler", "image": "/images/gallery-drink.webp" },
-                { "id": "cozy-booths", "title": "Cozy Booths", "image": "/images/gallery-dining.webp" }
+                {
+                  "id": "grilled-salmon",
+                  "title": "Grilled Salmon",
+                  "image": "/images/gallery-salmon.webp"
+                },
+                {
+                  "id": "dining-hall",
+                  "title": "Our Dining Hall",
+                  "image": "/images/gallery-interior.webp"
+                },
+                {
+                  "id": "penne-arrabbiata",
+                  "title": "Penne Arrabbiata",
+                  "image": "/images/gallery-pasta.webp"
+                },
+                {
+                  "id": "lava-cake",
+                  "title": "Chocolate Lava Cake",
+                  "image": "/images/gallery-dessert.webp"
+                },
+                {
+                  "id": "orange-cooler",
+                  "title": "Orange Cooler",
+                  "image": "/images/gallery-drink.webp"
+                },
+                {
+                  "id": "cozy-booths",
+                  "title": "Cozy Booths",
+                  "image": "/images/gallery-dining.webp"
+                }
               ],
               "viewerLabel": "Photo viewer",
               "openLabel": "Open photo: {title}",
@@ -261,7 +356,6 @@
               "previousLabel": "Previous review",
               "nextLabel": "Next review",
               "showLabel": "Show the review by {name}",
-              "startIndex": 1,
               "items": [
                 {
                   "id": "rahul-mehta",
@@ -296,14 +390,18 @@
               "titleTop": "Reach Out &",
               "titleAccent": "Reserve Your Table",
               "description": "Have a question or planning a visit? Get in touch with us or book your table in advance.",
-              "infoTitle": "Get in Touch",
-              "infoText": "We’re always happy to help! Contact us for reservations, inquiries, or any assistance.",
+              "info": {
+                "title": "Get in Touch",
+                "text": "We’re always happy to help! Contact us for reservations, inquiries, or any assistance."
+              },
               "image": "/images/reservation-interior.webp",
               "imageAlt": "A plated dish by candlelight on a marble table in the Tastera dining room",
-              "formId": "reservation",
-              "formTitle": "Book a Table",
-              "formText": "Reserve your table and enjoy an exceptional dining experience.",
-              "formIcon": "LuCalendarCheck"
+              "form": {
+                "id": "reservation",
+                "icon": "LuCalendarCheck",
+                "title": "Book a Table",
+                "text": "Reserve your table and enjoy an exceptional dining experience."
+              }
             }
           }
         },
@@ -311,15 +409,51 @@
           "variants": {
             "RestaurantContactForm1": {
               "fields": {
-                "name": { "placeholder": "Your Name", "icon": "LuUser" },
-                "phone": { "placeholder": "Phone Number", "icon": "LuPhone" },
-                "email": { "placeholder": "Email Address", "icon": "LuMail" },
-                "date": { "placeholder": "Select Date", "icon": "LuCalendarDays" },
-                "time": { "placeholder": "Select Time", "icon": "LuClock3" },
-                "guests": { "placeholder": "No. of Guests", "icon": "LuUsers" }
+                "name": {
+                  "placeholder": "Your Name",
+                  "icon": "LuUser"
+                },
+                "phone": {
+                  "placeholder": "Phone Number",
+                  "icon": "LuPhone"
+                },
+                "email": {
+                  "placeholder": "Email Address",
+                  "icon": "LuMail"
+                },
+                "date": {
+                  "placeholder": "Select Date",
+                  "icon": "LuCalendarDays"
+                },
+                "time": {
+                  "placeholder": "Select Time",
+                  "icon": "LuClock3"
+                },
+                "guests": {
+                  "placeholder": "No. of Guests",
+                  "icon": "LuUsers"
+                }
               },
-              "timeOptions": ["12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "7:00 PM", "8:00 PM", "9:00 PM", "10:00 PM"],
-              "guestOptions": ["1 Guest", "2 Guests", "3 Guests", "4 Guests", "5 Guests", "6 Guests", "7–10 Guests", "10+ Guests"],
+              "timeOptions": [
+                "12:00 PM",
+                "1:00 PM",
+                "2:00 PM",
+                "3:00 PM",
+                "7:00 PM",
+                "8:00 PM",
+                "9:00 PM",
+                "10:00 PM"
+              ],
+              "guestOptions": [
+                "1 Guest",
+                "2 Guests",
+                "3 Guests",
+                "4 Guests",
+                "5 Guests",
+                "6 Guests",
+                "7–10 Guests",
+                "10+ Guests"
+              ],
               "button": "Reserve Your Table",
               "sending": "Reserving…",
               "successTitle": "Thank you, {name}!",
@@ -373,19 +507,43 @@
         "template-1": {
           "shared": {
             "Header": "RestaurantHeader1",
-            "Footer": "Footer"
+            "Footer": "common.Footer"
           },
           "pages": {
             "home": {
               "components": [
-                { "key": "Hero", "component": "RestaurantHero1" },
-                { "key": "About", "component": "RestaurantAbout1" },
-                { "key": "Menus", "component": "RestaurantMenus1" },
-                { "key": "Why", "component": "RestaurantWhy1" },
-                { "key": "Gallery", "component": "RestaurantGallery1" },
-                { "key": "Testimonials", "component": "RestaurantTestimonials1" },
-                { "key": "Contact", "component": "RestaurantContact1" },
-                { "key": "Faq", "component": "RestaurantFaq1" }
+                {
+                  "key": "Hero",
+                  "component": "RestaurantHero1"
+                },
+                {
+                  "key": "About",
+                  "component": "RestaurantAbout1"
+                },
+                {
+                  "key": "Menus",
+                  "component": "RestaurantMenus1"
+                },
+                {
+                  "key": "Why",
+                  "component": "RestaurantWhy1"
+                },
+                {
+                  "key": "Gallery",
+                  "component": "RestaurantGallery1"
+                },
+                {
+                  "key": "Testimonials",
+                  "component": "RestaurantTestimonials1"
+                },
+                {
+                  "key": "Contact",
+                  "component": "RestaurantContact1"
+                },
+                {
+                  "key": "Faq",
+                  "component": "RestaurantFaq1"
+                }
               ]
             }
           }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Lato, Montserrat, Outfit, Playfair_Display, Roboto } from "next/font/google";
 import rawData from "@/data/templates.json";
-import type { RestaurantTemplateData, RootVariables } from "@/types/templates.types";
+import type { RestaurantTemplateData } from "@/types/templates.types";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -18,13 +19,13 @@ const sectionData = templateData.categories.Restaurant.sections;
 const commonData = templateData.common;
 const headerData = sectionData.Header?.variants?.RestaurantHeader1;
 
-const rootVariables: RootVariables = {
+const rootVariables = {
   "--font-primary": commonData.theme.fonts.primary,
   "--font-heading": commonData.theme.fonts.heading,
   "--font-display": commonData.theme.fonts.display,
   "--font-accent": commonData.theme.fonts.accent,
   "--font-nav": commonData.theme.fonts.nav,
-};
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: commonData.metadata.title,
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header data={headerData} company={commonData.company} />
           {children}
           <ScrollReveal />
-          <Footer data={commonData.Footer} company={commonData.company} />
+          <Footer data={commonData.Footer} company={commonData.company} links={headerData?.navLinks} />
         </div>
       </body>
     </html>

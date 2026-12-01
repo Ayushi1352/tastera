@@ -7,6 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import { fill } from "@/components/ui/text";
 
 const AUTOPLAY_MS = 6000;
+const START_INDEX = 1;
 
 const Card = ({ item, rating, ratingLabel, featured }: { item: TestimonialItem; rating: number; ratingLabel: string; featured: boolean }) => (
   <blockquote
@@ -51,7 +52,7 @@ const ArrowButton = ({ label, icon, onClick, className }: { label: string; icon:
  */
 export const TestimonialSlider = ({ data }: { data: TestimonialsData }) => {
   const { items } = data;
-  const [index, setIndex] = useState(Math.min(data.startIndex, items.length - 1));
+  const [index, setIndex] = useState(Math.min(START_INDEX, items.length - 1));
   const [paused, setPaused] = useState(false);
   const at = (offset: number) => items[(index + offset + items.length) % items.length];
   const ratingLabel = fill(data.ratingLabel, { rating: data.rating });

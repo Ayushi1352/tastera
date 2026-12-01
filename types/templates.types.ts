@@ -1,5 +1,3 @@
-import type { CSSProperties } from "react";
-
 export interface ThemeFonts {
   primary: string;
   heading: string;
@@ -7,15 +5,6 @@ export interface ThemeFonts {
   accent: string;
   nav: string;
 }
-
-/** CSS variables set on <html> in app/layout.tsx */
-export type RootVariables = CSSProperties & {
-  "--font-primary": string;
-  "--font-heading": string;
-  "--font-display": string;
-  "--font-accent": string;
-  "--font-nav": string;
-};
 
 export interface ThemeData {
   fonts: ThemeFonts;
@@ -45,7 +34,6 @@ export interface ContactItem {
 export interface CompanyData {
   name: string;
   logo: string;
-  /** the white version of the logo, for the dark footer (same proportions) */
   logoLight: string;
   logoAlt: string;
   logoWidth: number;
@@ -60,16 +48,18 @@ export interface SocialLink {
   url: string;
 }
 
+export interface FooterLinkGroup {
+  id: string;
+  title: string;
+  linkIds: string[];
+}
+
 export interface FooterData {
   description: string;
-  quickLinksTitle: string;
-  quickLinks: LinkItem[];
-  usefulLinksTitle: string;
-  usefulLinks: LinkItem[];
+  linkGroups: FooterLinkGroup[];
   contactTitle: string;
-  /** which company contact details the footer lists, in this order */
   contactIds: string[];
-  socialTitle: string;
+  socialLabel: string;
   socialLinks: SocialLink[];
   copyrightText: string;
 }
@@ -87,18 +77,8 @@ export interface HeaderData {
   closeMenuLabel: string;
 }
 
-/** Title in two colours: dark words, then the orange words */
-export interface SectionTitle {
-  id: string;
-  label: string;
-  titleTop: string;
-  titleAccent: string;
-  description: string;
-}
-
 export interface FeatureItem {
   id: string;
-  /** react-icons name, listed in components/ui/Icon.tsx */
   icon: string;
   title: string;
   text: string;
@@ -116,7 +96,12 @@ export interface HeroData {
   imageAlt: string;
 }
 
-export interface AboutData extends SectionTitle {
+export interface AboutData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
   features: FeatureItem[];
   image: string;
   imageAlt: string;
@@ -130,11 +115,21 @@ export interface MenuItem {
   imageAlt: string;
 }
 
-export interface MenusData extends SectionTitle {
+export interface MenusData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
   items: MenuItem[];
 }
 
-export interface WhyData extends SectionTitle {
+export interface WhyData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
   features: FeatureItem[];
   image: string;
   imageAlt: string;
@@ -146,7 +141,12 @@ export interface GalleryItem {
   image: string;
 }
 
-export interface GalleryData extends SectionTitle {
+export interface GalleryData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
   items: GalleryItem[];
   viewerLabel: string;
   openLabel: string;
@@ -163,27 +163,38 @@ export interface TestimonialItem {
   image: string;
 }
 
-export interface TestimonialsData extends SectionTitle {
+export interface TestimonialsData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
   rating: number;
   ratingLabel: string;
   previousLabel: string;
   nextLabel: string;
   showLabel: string;
-  startIndex: number;
   items: TestimonialItem[];
 }
 
-export interface ContactData extends SectionTitle {
-  infoTitle: string;
-  infoText: string;
+export interface ContactData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
+  info: {
+    title: string;
+    text: string;
+  };
   image: string;
   imageAlt: string;
-  /** id of the booking panel, the target of every "Book a Table" button */
-  formId: string;
-  formTitle: string;
-  formText: string;
-  /** react-icons name, listed in components/ui/Icon.tsx */
-  formIcon: string;
+  form: {
+    id: string;
+    icon: string;
+    title: string;
+    text: string;
+  };
 }
 
 export interface FormField {
@@ -215,7 +226,12 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface FaqData extends SectionTitle {
+export interface FaqData {
+  id: string;
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description: string;
   image: string;
   imageAlt: string;
   items: FaqItem[];
