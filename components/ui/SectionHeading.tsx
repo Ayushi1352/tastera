@@ -6,13 +6,13 @@
 type EyebrowProps = {
   label: string;
   /** size of this section's label */
-  className?: string;
+  className: string;
   /** length of the lines (and their distance from the label) */
   lineClass?: string;
 };
 
 /** Small orange uppercase label between thin orange lines, above the section titles */
-const Eyebrow = ({ label, className = "", lineClass = "w-12 lg:w-[7.9375rem]" }: EyebrowProps) => {
+const Eyebrow = ({ label, className, lineClass = "w-12 lg:w-[7.9375rem]" }: EyebrowProps) => {
   // the label always stays on one line; on very narrow phones the lines get shorter instead
   const line = <span aria-hidden="true" className={`h-[0.125rem] min-w-4 shrink rounded-full bg-current lg:h-[0.1875rem] ${lineClass}`} />;
 
@@ -26,7 +26,7 @@ const Eyebrow = ({ label, className = "", lineClass = "w-12 lg:w-[7.9375rem]" }:
 };
 
 /** Bold sans title; the accent words in the brand orange */
-export const titleClass = "font-heading font-bold leading-[1.15] tracking-[-0.005em] text-[var(--color-heading)] lg:leading-none";
+const titleClass = "font-heading font-bold leading-[1.15] tracking-[-0.005em] text-[var(--color-heading)] lg:leading-none";
 
 /**
   Phone and tablet size of every section title (the desktop size comes from each section).
@@ -39,18 +39,17 @@ type HeadingProps = {
   label: string;
   titleTop: string;
   titleAccent: string;
-  description?: string;
+  description: string;
   /** desktop label size and its lines (the design draws them a little differently in every section; phones and tablets use one size) */
   labelClass?: string;
   lineClass?: string;
   /** desktop title size and its distance from the label */
   titleClass?: string;
   /** font, size, line height and distance of the text under the title */
-  descriptionClass?: string;
-  className?: string;
+  descriptionClass: string;
 };
 
-/** Centred section intro: label between lines, two-colour title, one or two lines of text */
+/** Centred section intro: label between lines, two-colour title, then the text under it */
 export const SectionHeading = ({
   label,
   titleTop,
@@ -59,19 +58,16 @@ export const SectionHeading = ({
   labelClass = "lg:text-[2.0406rem]",
   lineClass,
   titleClass: sizeClass = "lg:mt-[1.6125rem] lg:text-[4.225rem]",
-  descriptionClass = "font-accent lg:mt-[1.1rem] lg:text-[1.8647rem] lg:leading-[2.5625rem]",
-  className = "",
+  descriptionClass,
 }: HeadingProps) => (
-  <div data-reveal className={`px-4 text-center sm:px-6 lg:px-0 ${className}`}>
+  <div data-reveal className="px-4 text-center sm:px-6 lg:px-0">
     <Eyebrow label={label} className={`text-base sm:text-lg ${labelClass}`} lineClass={lineClass} />
     <h2 className={`mt-3 ${titleSizeClass} ${titleClass} ${sizeClass}`}>
       {titleTop} <span className="text-[var(--color-primary)]">{titleAccent}</span>
     </h2>
-    {description && (
-      // the design breaks the longer intros into two lines; phones and tablets wrap them freely
-      <p className={`mx-auto mt-3 max-w-[48rem] text-base leading-relaxed text-[var(--color-text)] sm:text-lg lg:max-w-none lg:whitespace-pre-line ${descriptionClass}`}>
-        {description}
-      </p>
-    )}
+    {/* the design breaks the longer intros into two lines; phones and tablets wrap them freely */}
+    <p className={`mx-auto mt-3 max-w-[48rem] text-base leading-relaxed text-[var(--color-text)] sm:text-lg lg:max-w-none lg:whitespace-pre-line ${descriptionClass}`}>
+      {description}
+    </p>
   </div>
 );

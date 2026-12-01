@@ -5,7 +5,7 @@ import { sectionSpace } from "@/components/ui/sectionSpace";
 import { Icon } from "@/components/ui/Icon";
 
 /** Icon tile on the left, title and text on the right */
-const Feature = ({ item, delay, className = "" }: { item: FeatureItem; delay: number; className?: string }) => (
+const Feature = ({ item, delay, className }: { item: FeatureItem; delay: number; className: string }) => (
   <li data-reveal data-reveal-delay={delay} className={`flex items-start gap-5 lg:gap-[2rem] ${className}`}>
     <span className="grid size-24 shrink-0 place-items-center rounded-2xl bg-[var(--color-bg-tile)] lg:mt-[0.625rem] lg:h-[8.5625rem] lg:w-[9.125rem] lg:rounded-[1.125rem]">
       <Icon name={item.icon} className="size-14 text-[var(--color-primary)] lg:size-[5.25rem]" strokeWidth={1.6} />

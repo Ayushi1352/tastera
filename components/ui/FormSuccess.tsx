@@ -8,11 +8,11 @@ type FormSuccessProps = {
   visibleFor: number;
   onClose: () => void;
   closeLabel: string;
-  className?: string;
+  className: string;
 };
 
 /** Thank-you card shown after a (dummy) form submission; fades out on its own */
-export const FormSuccess = ({ name, title, message, leaving, visibleFor, onClose, closeLabel, className = "" }: FormSuccessProps) => {
+export const FormSuccess = ({ name, title, message, leaving, visibleFor, onClose, closeLabel, className }: FormSuccessProps) => {
   const heading = name ? title.replace("{name}", name) : title.replace(", {name}", "").replace("{name}", "");
 
   return (
@@ -52,7 +52,7 @@ export const FormSuccess = ({ name, title, message, leaving, visibleFor, onClose
 };
 
 /** small spinner for the submit button while the dummy request runs */
-export const Spinner = ({ className = "" }: { className?: string }) => (
+export const Spinner = ({ className }: { className: string }) => (
   <svg viewBox="0 0 24 24" fill="none" className={`animate-spin ${className}`} aria-hidden="true">
     <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.3" strokeWidth="3" />
     <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
