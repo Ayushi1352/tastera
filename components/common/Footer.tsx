@@ -50,7 +50,7 @@ export const Footer = async ({ data, company, links = [] }: { data?: FooterData;
         {/* brand; on phones it and the contact details take the full width, with the two link lists side by side between them */}
         <div className="col-span-2 sm:col-span-1 lg:pt-[5.1875rem]">
           {company.logoLight ? (
-            <Image src={company.logoLight} alt={company.logoAlt} width={company.logoWidth} height={company.logoHeight} quality={90} sizes="(min-width: 1024px) 18vw, 220px" className="h-auto w-[10rem] sm:w-[13.75rem] lg:ml-[0.3125rem] lg:w-[21.5625rem]" />
+            <Image src={company.logoLight} alt={company.logoAlt} width={company.logoLightWidth} height={company.logoLightHeight} quality={90} sizes="(min-width: 1024px) 18vw, 220px" className="h-auto w-[10rem] sm:w-[13.75rem] lg:ml-[0.3125rem] lg:w-[21.5625rem]" />
           ) : (
             <p className="font-display text-3xl lg:ml-[0.3125rem] lg:text-[3rem]">{company.name}</p>
           )}

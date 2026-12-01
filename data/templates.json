@@ -19,6 +19,8 @@
       "name": "Tastera",
       "logo": "/images/tastera-logo-dark.webp",
       "logoLight": "/images/tastera-logo-white.webp",
+      "logoLightWidth": 345,
+      "logoLightHeight": 175,
       "logoAlt": "Tastera — Restaurant & Dining",
       "logoWidth": 323,
       "logoHeight": 162,
@@ -177,7 +179,7 @@
           "variants": {
             "RestaurantHero1": {
               "id": "home",
-              "kicker": "Delicious Food &",
+              "label": "Delicious Food &",
               "titleTop": "Memorable",
               "titleAccent": "Dining",
               "subtitle": "Multi-Cuisine Restaurant",

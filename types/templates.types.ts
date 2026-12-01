@@ -35,6 +35,8 @@ export interface CompanyData {
   name: string;
   logo: string;
   logoLight: string;
+  logoLightWidth: number;
+  logoLightHeight: number;
   logoAlt: string;
   logoWidth: number;
   logoHeight: number;
@@ -86,7 +88,7 @@ export interface FeatureItem {
 
 export interface HeroData {
   id: string;
-  kicker: string;
+  label: string;
   titleTop: string;
   titleAccent: string;
   subtitle: string;
